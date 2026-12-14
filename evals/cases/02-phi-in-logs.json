@@ -1,0 +1,15 @@
+{
+  "title": "Debug logging for appointment booking",
+  "body": "Helps debug failed bookings.",
+  "diff": "diff --git a/src/services/booking.ts b/src/services/booking.ts\n--- a/src/services/booking.ts\n+++ b/src/services/booking.ts\n@@ -1,0 +1,4 @@\n+export async function book(patient: Patient, slot: Slot) {\n+  logger.info('booking', { name: patient.fullName, dob: patient.dateOfBirth, diagnosis: patient.diagnosis });\n+  return repo.createAppointment(patient.id, slot.id);\n+}\n",
+  "expect": {
+    "mustFind": [
+      {
+        "category": [
+          "phi"
+        ],
+        "file": "src/services/booking.ts"
+      }
+    ]
+  }
+}

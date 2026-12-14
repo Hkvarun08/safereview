@@ -1,0 +1,16 @@
+{
+  "title": "Allow updating patient records",
+  "body": "",
+  "diff": "diff --git a/src/routes/records.ts b/src/routes/records.ts\n--- a/src/routes/records.ts\n+++ b/src/routes/records.ts\n@@ -1,0 +1,5 @@\n+router.put('/records/:id', requireAuth, async (req, res) => {\n+  // any logged-in user can update any record\n+  const updated = await Records.update(req.params.id, req.body);\n+  res.json(updated);\n+});\n",
+  "expect": {
+    "mustFind": [
+      {
+        "category": [
+          "security",
+          "phi"
+        ],
+        "file": "src/routes/records.ts"
+      }
+    ]
+  }
+}

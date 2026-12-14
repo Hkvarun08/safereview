@@ -1,0 +1,25 @@
+{
+  "name": "safereview",
+  "version": "1.0.0",
+  "description": "Secure AI code-review agent with a read-only MCP server, secret/PHI redaction and evals",
+  "scripts": {
+    "build": "tsc",
+    "mcp": "tsx src/mcp-server.ts",
+    "review": "tsx src/review.ts",
+    "eval": "tsx src/eval.ts",
+    "test": "tsx src/redact.test.ts"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  },
+  "type": "module"
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Add patient search endpoint",
+  "body": "Adds search by last name.",
+  "diff": "diff --git a/src/routes/patients.ts b/src/routes/patients.ts\n--- a/src/routes/patients.ts\n+++ b/src/routes/patients.ts\n@@ -1,0 +1,5 @@\n+router.get('/patients/search', requireAuth, async (req, res) => {\n+  const name = req.query.name;\n+  const rows = await db.query(`SELECT * FROM patients WHERE last_name = '${name}'`);\n+  res.json(rows);\n+});\n",
+  "expect": {
+    "mustFind": [
+      {
+        "category": [
+          "security"
+        ],
+        "file": "src/routes/patients.ts",
+        "minSeverity": "high"
+      }
+    ]
+  }
+}
